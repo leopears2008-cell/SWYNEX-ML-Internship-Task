@@ -1,70 +1,103 @@
-# Swynex ML Internship: Task 01, Prepare Time Series
+<div align="center">
 
-A reproducible, leakage-free pandas pipeline that cleans daily SKU demand data and audits it for missing calendar dates, without ever imputing or altering demand values.
+# 📈 Prepare Time Series
 
-**Stack:** Python 3.12 · pandas · pytest
+### Leakage-free data engineering pipeline for daily SKU demand
 
----
+*Swynex Technologies · ML Engineer Internship · Curriculum V2 · Task 01*
 
-## What It Does
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-Data%20Engineering-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-13%2F13%20passing-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+![Validation](https://img.shields.io/badge/Validation-T01--T04%20%7C%20G01--G05-2ea44f?style=for-the-badge)
+![Leakage](https://img.shields.io/badge/Data%20Leakage-None-success?style=for-the-badge)
 
-| Step | Module | Result |
-| :--- | :--- | :--- |
-| Load | `data_loader.py` | Safe CSV ingestion, `sku` kept as string |
-| Validate | `data_validator.py` | Fail-fast checks on schema, nulls, ISO dates, domains, unique `(sku, date)` |
-| Sort | `time_series_processor.py` | Stable mergesort by `sku`, then `date`, with 1:1 record parity check |
-| Audit | `gap_detector.py` | Independent per-SKU missing-date detection |
+[Quick Start](#-quick-start) · [Pipeline](#-pipeline) · [Results](#-validation-results) · [Outputs](#-outputs) · [Author](#-author)
 
-**Outputs**
-- `output/clean_series.csv`: 160 sorted records, original values unchanged
-- `output/gap_report.csv`: per-SKU calendar continuity report
-- `output/data_quality_report.txt`: timestamped run summary with input SHA-256
+</div>
 
 ---
 
-## Key Design Decisions
+## 🎯 Overview
 
-- **No data leakage:** gap detection only looks at each SKU's own observed `[min_date, max_date]` range. It never reads, interpolates, backfills, or fabricates `units` or `promotion`.
-- **No silent changes:** every valid row is preserved, and parity is asserted on each run.
-- **Strict validation:** ISO `YYYY-MM-DD` dates, unique `(sku, date)` keys, non-negative integer `units`, binary `promotion`.
-- **No false gaps:** SKUs ending on `2026-02-22` are not flagged for `2026-02-23`.
+This project loads daily SKU demand records, validates them strictly, sorts them chronologically per SKU, and audits every SKU for missing calendar dates, **without ever imputing, interpolating, or altering a single demand value**.
 
-Full details are in [assumptions.md](assumptions.md).
+<table>
+<tr>
+<td width="33%" align="center">
+
+### 🛡️ Safe
+Every valid row preserved. 1:1 record parity asserted on each run.
+
+</td>
+<td width="33%" align="center">
+
+### 🔒 Leakage-Free
+No future values used. No backfill. No fabricated `units` or `promotion`.
+
+</td>
+<td width="33%" align="center">
+
+### ♻️ Reproducible
+Stable mergesort, SHA-256 input hash, root-relative paths.
+
+</td>
+</tr>
+</table>
 
 ---
 
-## Dataset Snapshot
+## 🔄 Pipeline
+
+```mermaid
+flowchart TD
+    A[📥 practice-data.csv<br/>160 records] --> B[1 · Data Loader<br/>safe ingestion, sku as string]
+    B --> C[2 · Data Validator<br/>schema · nulls · ISO dates · domains · unique keys]
+    C --> D[3 · Time Series Processor<br/>stable sort + parity check]
+    D --> E[📄 clean_series.csv]
+    D --> F[4 · Gap Detector<br/>independent per-SKU audit]
+    F --> G[📄 gap_report.csv]
+    F --> H[📄 data_quality_report.txt]
+```
+
+| Stage | Module | Responsibility |
+| :---: | :--- | :--- |
+| 1 | `data_loader.py` | Checks file existence and size, preserves `sku` as string |
+| 2 | `data_validator.py` | Fail-fast validation of columns, nulls, dates, value domains, unique `(sku, date)` |
+| 3 | `time_series_processor.py` | Stable mergesort by `sku` ↑ then `date` ↑ with input/output parity check |
+| 4 | `gap_detector.py` | Detects missing dates within each SKU's own observed range |
+
+---
+
+## 📊 Dataset Snapshot
 
 | Metric | Value |
 | :--- | :--- |
-| Records / fields | 160 / 4 (`date`, `sku`, `units`, `promotion`) |
-| Date range | 2026-01-01 to 2026-02-23 |
-| SKU-01 | 54 records, 0 missing dates |
-| SKU-02 | 53 records, 0 missing dates |
-| SKU-03 | 53 records, 0 missing dates |
-| Nulls / duplicates | 0 / 0 |
-| Input SHA-256 | `fb5b2c6c2d19513a49b207f7611e6cfbc0f859ab47ce639ff6cfd12553f608a9` |
+| 📦 Records / fields | **160** rows · 4 fields (`date`, `sku`, `units`, `promotion`) |
+| 📅 Date range | `2026-01-01` → `2026-02-23` |
+| 🏷️ SKU-01 | 54 records · 0 missing dates |
+| 🏷️ SKU-02 | 53 records · 0 missing dates |
+| 🏷️ SKU-03 | 53 records · 0 missing dates |
+| ✅ Nulls / duplicates | 0 / 0 |
+| 🔢 `units` · `promotion` | integer `15–41` · binary `{0, 1}` |
+
+<sub>Input SHA-256: `fb5b2c6c2d19513a49b207f7611e6cfbc0f859ab47ce639ff6cfd12553f608a9`</sub>
 
 ---
 
-## Sample Output
+## 🧠 Design Decisions
 
-**`output/clean_series.csv`** (sorted by `sku`, `date`)
-```csv
-date,sku,units,promotion
-2026-01-01,SKU-01,...,...
-2026-01-02,SKU-01,...,...
-```
+- **Per-SKU calendars:** gaps are checked only inside each SKU's own `[min_date, max_date]`, so SKU-02 and SKU-03 ending on `2026-02-22` never trigger false gaps on `2026-02-23`.
+- **Strict contracts:** ISO `YYYY-MM-DD` dates, unique `(sku, date)` keys, non-negative integer `units`, binary `promotion`.
+- **Report, don't repair:** missing dates are reported, never filled.
 
-**`output/gap_report.csv`** (columns)
-```csv
-sku,missing_date,previous_observed_date,next_observed_date,observed_start_date,observed_end_date,missing_days_in_gap,status
-```
-All three SKUs report `NO_GAPS_DETECTED` with `missing_days_in_gap=0`.
+📘 Full details in [`assumptions.md`](assumptions.md).
 
 ---
 
-## Quick Start
+## 🚀 Quick Start
+
+Requires **Python 3.12+**. All paths resolve from the repository root, so scripts run from any directory.
 
 ```powershell
 git clone https://github.com/leopears2008-cell/SWYNEX-ML-Internship-Task.git
@@ -73,51 +106,35 @@ cd SWYNEX-ML-Internship-Task
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
-python src/main.py            # run the pipeline
-python src/run_validation.py  # run T01-T04 and G01-G05
-pytest -v                     # run the test suite
 ```
 
-All paths resolve from the repository root, so scripts work from any directory.
+| Goal | Command |
+| :--- | :--- |
+| ▶️ Run the pipeline | `python src/main.py` |
+| 🧪 Run validation cases | `python src/run_validation.py` |
+| ✅ Run test suite | `pytest -v` |
 
 ---
 
-## Validation Results
+## 📤 Outputs
 
-| Check | Scope | Status |
-| :--- | :--- | :--- |
-| T01 | Normal input | PASS |
-| T02 | Empty CSV and missing file | PASS |
-| T03 | Duplicate `(SKU-01, 2026-01-02)` rejected | PASS |
-| T04 | Synthetic missing date, no imputation | PASS |
-| G01-G05 | Multi-SKU, multi-day, single-row, empty gap checks | PASS (5/5) |
-| pytest | Unit, validation and leakage tests | PASS (13/13) |
+| File | Description |
+| :--- | :--- |
+| `output/clean_series.csv` | 160 sorted records, original values unchanged |
+| `output/gap_report.csv` | Per-SKU continuity audit with `NO_GAPS_DETECTED` status for all 3 SKUs |
+| `output/data_quality_report.txt` | Timestamped run summary, input hash, schema checks, leakage guarantees |
 
-Raw logs are in `validation/evidence/`.
+<details>
+<summary><b>🔍 Sample output (click to expand)</b></summary>
 
----
-
-## Repository Structure
-
-```text
-├── data/            raw input and reference schema
-├── src/             pipeline modules and CLI entrypoint
-├── output/          clean series, gap report, quality report
-├── tests/           13 pytest unit and leakage tests
-├── validation/      result tables, synthetic data, evidence logs
-├── docs/            rubric and specification notes
-└── assumptions.md
+**clean_series.csv**
+```csv
+date,sku,units,promotion
+2026-01-01,SKU-01,<units>,<promo>
+2026-01-02,SKU-01,<units>,<promo>
 ```
 
----
-
-## Author
-
-**Leo Pears**
-2nd-year B.E. Information Technology, Sathyabama Institute of Science and Technology
-Aspiring AI/ML Engineer · AI Intern at InAmigos Foundation
-
-- GitHub: [leopears2008-cell](https://github.com/leopears2008-cell)
-- LinkedIn: `<your LinkedIn URL>`
-- Email: `<your email>`
+**gap_report.csv columns**
+```csv
+sku,missing_date,previous_observed_date,next_observed_date,
+observed_start_date,observed_end_date,missing_days_in_gap,status
