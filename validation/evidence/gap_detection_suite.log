@@ -1,0 +1,7 @@
+GAP DETECTION TEST SUITE EXECUTION LOG
+============================================================
+[G01] Official practice dataset continuity: expected_gaps=0 [] | observed_gaps=0 [] | PASS
+[G02] Synthetic single missing date in SKU-01 only: expected_gaps=1 [('SKU-01', '2026-01-03')] | observed_gaps=1 [('SKU-01', '2026-01-03')] | PASS
+[G03] Multi-day gap (3 consecutive missing days): expected_gaps=3 [('SKU-09', '2026-01-02'), ('SKU-09', '2026-01-03'), ('SKU-09', '2026-01-04')] | observed_gaps=3 [('SKU-09', '2026-01-02'), ('SKU-09', '2026-01-03'), ('SKU-09', '2026-01-04')] | PASS
+[G04] Single-observation SKU series: expected_gaps=0 [] | observed_gaps=0 [] | PASS
+[G05] Empty DataFrame input: expected_gaps=0 [] | observed_gaps=0 [] | PASS

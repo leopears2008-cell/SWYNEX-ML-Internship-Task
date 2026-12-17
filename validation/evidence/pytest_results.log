@@ -1,0 +1,20 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\pc\AppData\Local\Programs\Python\Python312\python.exe
+rootdir: C:\Users\pc\Desktop\ml intern\SWYNEX-ML-Internship-Task-01
+collecting ... collected 13 items
+
+tests/test_pipeline.py::test_successful_csv_loading PASSED               [  7%]
+tests/test_pipeline.py::test_missing_file_raises_clear_error PASSED      [ 15%]
+tests/test_pipeline.py::test_zero_byte_file_raises_empty_input_error PASSED [ 23%]
+tests/test_pipeline.py::test_correct_date_parsing_and_invalid_date_rejection PASSED [ 30%]
+tests/test_pipeline.py::test_correct_sku_and_date_sorting PASSED         [ 38%]
+tests/test_pipeline.py::test_no_duplicate_sku_date_and_duplicate_key_rejection PASSED [ 46%]
+tests/test_pipeline.py::test_record_preservation_on_practice_dataset PASSED [ 53%]
+tests/test_pipeline.py::test_missing_date_detection_single_and_multi_day PASSED [ 61%]
+tests/test_pipeline.py::test_independent_sku_gap_detection PASSED        [ 69%]
+tests/test_pipeline.py::test_empty_input_handling_and_single_observation PASSED [ 76%]
+tests/test_pipeline.py::test_no_artificial_imputation_when_gaps_present PASSED [ 84%]
+tests/test_pipeline.py::test_no_future_data_leakage PASSED               [ 92%]
+tests/test_pipeline.py::test_additional_validation_constraints PASSED    [100%]
+
+============================= 13 passed in 2.87s ==============================

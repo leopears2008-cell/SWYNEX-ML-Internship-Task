@@ -1,0 +1,6 @@
+test_id,scenario,expected_gap_count,expected_missing_keys,observed_gap_count,observed_missing_keys,pass_fail,evidence
+G01,Official practice dataset continuity,0,[],0,[],PASS,validation/evidence/gap_detection_suite.log
+G02,Synthetic single missing date in SKU-01 only,1,"[('SKU-01', '2026-01-03')]",1,"[('SKU-01', '2026-01-03')]",PASS,validation/evidence/gap_detection_suite.log
+G03,Multi-day gap (3 consecutive missing days),3,"[('SKU-09', '2026-01-02'), ('SKU-09', '2026-01-03'), ('SKU-09', '2026-01-04')]",3,"[('SKU-09', '2026-01-02'), ('SKU-09', '2026-01-03'), ('SKU-09', '2026-01-04')]",PASS,validation/evidence/gap_detection_suite.log
+G04,Single-observation SKU series,0,[],0,[],PASS,validation/evidence/gap_detection_suite.log
+G05,Empty DataFrame input,0,[],0,[],PASS,validation/evidence/gap_detection_suite.log

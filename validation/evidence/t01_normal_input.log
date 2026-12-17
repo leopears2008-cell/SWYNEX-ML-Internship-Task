@@ -1,0 +1,10 @@
+TEST ID: T01 - Normal input
+Command: python -B src/main.py --input data/raw/practice-data.csv --output-dir output
+Exit code: 0
+Stdout: Pipeline succeeded: 160 records processed across 3 SKUs (2026-01-01 to 2026-02-23). Detected gaps: 0.
+Application Errors: <none>
+Environment Warnings: <none>
+clean_series.csv rows: 160, columns: ['date', 'sku', 'units', 'promotion']
+Sorted by (sku asc, date asc): True
+gap_report.csv rows: 3, MISSING_DATE rows: 0
+Statuses in gap_report.csv: ['NO_GAPS_DETECTED', 'NO_GAPS_DETECTED', 'NO_GAPS_DETECTED']

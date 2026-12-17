@@ -1,0 +1,36 @@
+SWYNEX ML ENGINEER INTERNSHIP - TASK 01: PREPARE TIME SERIES
+DATA QUALITY & PIPELINE EXECUTION REPORT
+========================================================================
+Generated (UTC)         : 2026-12-17 14:45:38 UTC
+Input file              : data/raw/practice-data.csv
+Input SHA-256           : fb5b2c6c2d19513a49b207f7611e6cfbc0f859ab47ce639ff6cfd12553f608a9
+Clean series output     : output/clean_series.csv
+Gap report output       : output/gap_report.csv
+
+1. DATASET SUMMARY & VALIDATION
+------------------------------------------------------------------------
+Record count            : 160
+Columns                 : date, sku, units, promotion
+Distinct SKUs           : SKU-01, SKU-02, SKU-03
+Overall date range      : 2026-01-01 to 2026-02-23
+Missing values per col  : {'date': 0, 'sku': 0, 'units': 0, 'promotion': 0}
+Duplicate (sku, date)   : 0
+Units range             : 15 to 41
+Promotion values        : [0, 1]
+Record preservation     : VERIFIED (output records match input exactly)
+
+2. PER-SKU CONTINUITY & GAP DETECTION
+------------------------------------------------------------------------
+Total detected gaps     : 0
+  - SKU-01: records=54, range=2026-01-01..2026-02-23, expected_days=54, missing_dates=0
+  - SKU-02: records=53, range=2026-01-01..2026-02-22, expected_days=53, missing_dates=0
+  - SKU-03: records=53, range=2026-01-01..2026-02-22, expected_days=53, missing_dates=0
+Gap detection outcome   : Zero detected gaps across all SKUs.
+
+3. DATA LEAKAGE PREVENTION GUARANTEE
+------------------------------------------------------------------------
+- Sorting performed strictly by (sku ascending, date ascending).
+- Gap detection inspects calendar continuity per SKU independently.
+- No future demand values were used to repair or impute historical rows.
+- No synthetic rows were injected into clean_series.csv.
+========================================================================

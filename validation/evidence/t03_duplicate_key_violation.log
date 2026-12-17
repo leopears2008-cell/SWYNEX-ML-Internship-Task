@@ -1,0 +1,5 @@
+TEST ID: T03 - Constraint violation
+Input: validation/synthetic_data/synthetic_duplicate_key.csv
+Exit code: 1
+Application Error: PIPELINE ERROR [DuplicateKeyError]: Duplicate (sku, date) combination(s) detected (2 conflicting rows). Sample keys: [{'sku': 'SKU-01', 'date': '2026-01-02'}].
+Environment Warnings: <none>

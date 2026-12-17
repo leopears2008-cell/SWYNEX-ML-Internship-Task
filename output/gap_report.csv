@@ -1,0 +1,4 @@
+sku,missing_date,previous_observed_date,next_observed_date,observed_start_date,observed_end_date,missing_days_in_gap,status
+SKU-01,NONE,,,2026-01-01,2026-02-23,0,NO_GAPS_DETECTED
+SKU-02,NONE,,,2026-01-01,2026-02-22,0,NO_GAPS_DETECTED
+SKU-03,NONE,,,2026-01-01,2026-02-22,0,NO_GAPS_DETECTED
