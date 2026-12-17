@@ -1,12 +1,12 @@
 # Official Assignment Documentation (`docs/`)
 
-This directory corresponds to the official Swynex Technologies assignment specifications for **ML Engineer Internship – Curriculum V2, Task 01: Prepare Time Series**:
+This directory contains the three official Swynex Technologies specification documents for **ML Engineer Internship – Curriculum V2, Task 01: Prepare Time Series**:
 
-- `task-brief.pdf` *(external assignment brief)*
-- `learning-guide.pdf` *(external practical walkthrough)*
-- `submission-checklist.pdf` *(external submission checklist)*
+- [task-brief.pdf](task-brief.pdf) — Assignment scope, deliverables, acceptance criteria, 100-point rubric, and working conditions
+- [learning-guide.pdf](learning-guide.pdf) — Project context, practical walkthrough, expected outcome, and quality review
+- [submission-checklist.pdf](submission-checklist.pdf) — Required submission, task-specific verification, and submission hygiene
 
-> **Note:** The binary `.pdf` files were supplied externally with the internship assignment prompt rather than as local files in the workspace, so they are not redistributed as binary artifacts here. All official requirements, acceptance criteria, and rubric weights from those three documents are documented below and verified in [../README.md](../README.md) and [../assumptions.md](../assumptions.md).
+> **Provenance note:** These PDFs are clean text-rendered reference copies generated directly from the exact official OCR text of the three Swynex documents supplied in the assignment session.
 
 ## Official 100-Point Evaluation Rubric (`task-brief.pdf`)
 | Category | Weight | Target Deliverable |

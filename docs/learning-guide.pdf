@@ -1,0 +1,97 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3244 >>
+stream
+0.12 0.31 0.56 rg
+BT /F2 9 Tf 54.0 746.0 Td (SWYNEX TECHNOLOGIES  |  CURRICULUM V2 / TASK 01  |  PROJECT-BASED LEARNING) Tj ET
+0.12 0.31 0.56 rg
+BT /F2 10 Tf 54.0 718.0 Td (ML ENGINEER INTERNSHIP) Tj ET
+0.07 0.09 0.12 rg
+BT /F2 20 Tf 54.0 694.0 Td (LEARNING GUIDE) Tj ET
+0.20 0.24 0.30 rg
+BT /F1 12 Tf 54.0 676.0 Td (Prepare time series) Tj ET
+0.15 0.40 0.72 RG 1.2 w
+54 664 m 558 664 l S
+0.07 0.09 0.12 rg
+BT /F2 12 Tf 54.0 638.0 Td (Project context) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 621.0 Td (You are completing a simulated demand forecasting project. Your assignment: Prepare time) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 607.5 Td (series. The inputs represent a fictional practice case, not a real client engagement.) Tj ET
+0.07 0.09 0.12 rg
+BT /F2 12 Tf 54.0 585.0 Td (Before you start) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 568.0 Td (Open practice-data.csv and data-dictionary.csv. The practice file has 160 records and 4) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 554.5 Td (fields. Choose a suitable tool for the assignment and save a separate working copy.) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 538.0 Td (Use synthetic or licensed inputs only. Keep credentials and personal information out of) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 524.5 Td (files. Use local or sandbox environments; do not access real accounts or production) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 511.0 Td (systems.) Tj ET
+0.07 0.09 0.12 rg
+BT /F2 12 Tf 54.0 488.5 Td (Practical walkthrough) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 471.5 Td (1. Sort dates by SKU and detect gaps without using future values.) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 455.0 Td (2. Work with these input fields: date, sku, units, promotion. Keep field names and units) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 441.5 Td (documented; do not silently replace missing values.) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 425.0 Td (3. Create an initial work file and record the input assumptions before making changes.) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 408.5 Td (4. Run a normal case, an empty or missing-input case, and a case that violates one of) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 395.0 Td (your documented constraints. Record expected versus observed results.) Tj ET
+0.07 0.09 0.12 rg
+BT /F2 12 Tf 54.0 372.5 Td (Expected outcome) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 355.5 Td (Clean series.) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 339.0 Td (Use validation-template.csv to record tests. Save the original input, your working) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 325.5 Td (output, and a short explanation of any changes.) Tj ET
+0.07 0.09 0.12 rg
+BT /F2 12 Tf 54.0 303.0 Td (Quality review) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 286.0 Td (The submission demonstrates: sort dates by SKU and detect gaps without using future) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 272.5 Td (values.) Tj ET
+0.15 0.17 0.20 rg
+BT /F1 10 Tf 54.0 256.0 Td (At least three validation cases include expected result, observed result and evidence.) Tj ET
+0.75 0.78 0.82 RG 0.6 w
+54 52 m 558 52 l S
+0.40 0.43 0.48 rg
+BT /F1 8 Tf 54.0 38.0 Td (www.swynex.com  |  support@swynex.com  |  V2  |  PAGE 1 \(Reference PDF from official prompt text\)) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3691
+%%EOF

@@ -62,7 +62,10 @@ SWYNEX-ML-Internship-Task-01/
 │   ├── synthetic_data/              # Isolated synthetic test CSVs (T02-T04)
 │   └── evidence/                    # Genuine captured execution & pytest logs
 ├── docs/
-│   └── README.md                    # Official rubric & external PDF specification notes
+│   ├── README.md                    # Official rubric & document index
+│   ├── task-brief.pdf               # Official task brief (reference PDF)
+│   ├── learning-guide.pdf           # Official learning guide (reference PDF)
+│   └── submission-checklist.pdf     # Official submission checklist (reference PDF)
 ├── assumptions.md                   # Detailed assumptions, leakage rules & limitations
 ├── requirements.txt                 # Minimal dependencies (pandas, pytest)
 ├── .gitignore

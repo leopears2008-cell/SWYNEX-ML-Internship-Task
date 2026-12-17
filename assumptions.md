@@ -15,7 +15,7 @@ To maintain strict transparency, **official task requirements** (from `task-brie
 4. **No future-data leakage**: Do not use future observations (backward filling, interpolation, or future-derived statistics) to repair historical records.
 5. **Validation & hygiene**: Use synthetic/licensed inputs only, keep synthetic data separate from `practice-data.csv`, verify at least 3 validation cases (`T01`, `T02`, `T03` + `T04`), and exclude credentials or personal data.
 
-*(Note: The official task specification documents — `task-brief.pdf`, `learning-guide.pdf`, and `submission-checklist.pdf` — were provided externally with the assignment prompt and are not bundled inside this repository.)*
+*(Note: Reference PDF copies of `task-brief.pdf`, `learning-guide.pdf`, and `submission-checklist.pdf`—rendered from the official text supplied in the assignment session—are stored in `docs/`.)*
 
 ### Additional Engineering Validation Assumptions (Not Explicit in PDFs)
 1. **Strict ISO calendar date format (`YYYY-MM-DD`)**: `data-dictionary.csv` lists `2026-01-01` with meaning `ISO date/time`. Because `practice-data.csv` represents daily demand observations, `src/data_validator.py` enforces strict `YYYY-MM-DD` date strings and rejects unparseable or invalid calendar dates (e.g., `2026-02-30`) rather than coercing them to `NaT`.
